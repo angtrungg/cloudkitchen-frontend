@@ -1,0 +1,44 @@
+<div class="container mt-4">
+  <h2>Recipe Details</h2>
+  <div *ngIf="recipe" class="card">
+    <div class="card-body">
+      <h5 class="card-title">{{ recipe.title }}</h5>
+      <p><strong>Chef:</strong> {{ recipe.chef }}</p>
+      <p><strong>Meal Type:</strong> {{ recipe.mealType }}</p>
+      <p><strong>Cuisine Type:</strong> {{ recipe.cuisineType }}</p>
+      <p><strong>Prep Time:</strong> {{ recipe.prepTime }} minutes</p>
+      <p><strong>Cook Time:</strong> {{ recipe.cookTime }} minutes</p>
+      <p><strong>Difficulty:</strong> {{ recipe.difficulty }}</p>
+      <p><strong>Servings:</strong> {{ recipe.servings }}</p>
+      <p><strong>Ingredients:</strong></p>
+      <ul>
+        <li *ngFor="let ingredient of recipe.ingredients">{{ ingredient.itemName }} ({{ ingredient.quantity }})</li>
+      </ul>
+      <p><strong>Instructions:</strong></p>
+      <ol>
+        <li *ngFor="let step of recipe.instructions">{{ step }}</li>
+      </ol>
+      <p><strong>Created:</strong> {{ recipe.createdDate | date:'short' }}</p>
+      <button class="btn btn-primary me-2" (click)="analyzeHealth()" [disabled]="isAnalyzing">
+        {{ isAnalyzing ? 'Analyzing...' : 'Analyze Health' }}
+      </button>
+      <a routerLink="/recipes" class="btn btn-primary me-2">Back to List</a>
+      <a [routerLink]="['/recipes/edit', recipe.recipeId]" class="btn btn-warning">Edit</a>
+    </div>
+  </div>
+  <div *ngIf="healthAnalysis" class="card mt-3">
+    <div class="card-body">
+      <h4>Health Analysis</h4>
+      <p><strong>Health Score:</strong> <span [ngClass]="getHealthScoreColor(healthAnalysis.healthScore)">{{ healthAnalysis.healthScore }}/100</span></p>
+      <p><strong>Health Concerns:</strong></p>
+      <ul>
+        <li *ngFor="let concern of healthAnalysis.concerns">{{ concern }}</li>
+      </ul>
+      <p><strong>Suggestions for Improvement:</strong></p>
+      <ul>
+        <li *ngFor="let suggestion of healthAnalysis.suggestions">{{ suggestion }}</li>
+      </ul>
+    </div>
+  </div>
+  <div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>
+</div>

@@ -1,0 +1,95 @@
+<div class="container mt-4">
+  <h2>Add Inventory Item</h2>
+  <form (ngSubmit)="onSubmit()" #itemForm="ngForm">
+    <div class="mb-3">
+      <label for="ingredientName" class="form-label">Ingredient Name</label>
+      <input type="text" id="ingredientName" class="form-control" [(ngModel)]="item.ingredientName" name="ingredientName" required minlength="3" maxlength="100" #ingredientName="ngModel">
+      <div *ngIf="ingredientName.invalid && (ingredientName.dirty || ingredientName.touched)" class="text-danger">
+        <div *ngIf="ingredientName.errors?.['required']">Ingredient name is required.</div>
+        <div *ngIf="ingredientName.errors?.['minlength']">Ingredient name must be at least 3 characters.</div>
+        <div *ngIf="ingredientName.errors?.['maxlength']">Ingredient name cannot exceed 100 characters.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="quantity" class="form-label">Quantity</label>
+      <input type="number" id="quantity" class="form-control" [(ngModel)]="item.quantity" name="quantity" required min="0.01" max="9999" step="0.01" #quantity="ngModel">
+      <div *ngIf="quantity.invalid && (quantity.dirty || quantity.touched)" class="text-danger">
+        <div *ngIf="quantity.errors?.['required']">Quantity is required.</div>
+        <div *ngIf="quantity.errors?.['min'] || quantity.errors?.['max']">Quantity must be between 0.01 and 9999.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="unit" class="form-label">Unit</label>
+      <select id="unit" class="form-control" [(ngModel)]="item.unit" name="unit" required #unit="ngModel">
+        <option value="pieces">Pieces</option>
+        <option value="kg">Kilograms</option>
+        <option value="g">Grams</option>
+        <option value="liters">Liters</option>
+        <option value="ml">Milliliters</option>
+        <option value="cups">Cups</option>
+        <option value="tbsp">Tablespoons</option>
+        <option value="tsp">Teaspoons</option>
+        <option value="dozen">Dozen</option>
+      </select>
+      <div *ngIf="unit.invalid && (unit.dirty || unit.touched)" class="text-danger">
+        <div *ngIf="unit.errors?.['required']">Unit is required.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="category" class="form-label">Category</label>
+      <select id="category" class="form-control" [(ngModel)]="item.category" name="category" required #category="ngModel">
+        <option value="Vegetables">Vegetables</option>
+        <option value="Fruits">Fruits</option>
+        <option value="Meat">Meat</option>
+        <option value="Dairy">Dairy</option>
+        <option value="Grains">Grains</option>
+        <option value="Spices">Spices</option>
+        <option value="Beverages">Beverages</option>
+        <option value="Frozen">Frozen</option>
+        <option value="Canned">Canned</option>
+        <option value="Other">Other</option>
+      </select>
+      <div *ngIf="category.invalid && (category.dirty || category.touched)" class="text-danger">
+        <div *ngIf="category.errors?.['required']">Category is required.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="purchaseDate" class="form-label">Purchase Date</label>
+      <input type="date" id="purchaseDate" class="form-control" [(ngModel)]="item.purchaseDate" name="purchaseDate" required #purchaseDate="ngModel">
+      <div *ngIf="purchaseDate.invalid && (purchaseDate.dirty || purchaseDate.touched)" class="text-danger">
+        <div *ngIf="purchaseDate.errors?.['required']">Purchase date is required.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="expirationDate" class="form-label">Expiration Date</label>
+      <input type="date" id="expirationDate" class="form-control" [(ngModel)]="item.expirationDate" name="expirationDate" required #expirationDate="ngModel">
+      <div *ngIf="expirationDate.invalid && (expirationDate.dirty || expirationDate.touched)" class="text-danger">
+        <div *ngIf="expirationDate.errors?.['required']">Expiration date is required.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="location" class="form-label">Location</label>
+      <select id="location" class="form-control" [(ngModel)]="item.location" name="location" required #location="ngModel">
+        <option value="Fridge">Fridge</option>
+        <option value="Freezer">Freezer</option>
+        <option value="Pantry">Pantry</option>
+        <option value="Counter">Counter</option>
+        <option value="Cupboard">Cupboard</option>
+      </select>
+      <div *ngIf="location.invalid && (location.dirty || location.touched)" class="text-danger">
+        <div *ngIf="location.errors?.['required']">Location is required.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="cost" class="form-label">Cost</label>
+      <input type="number" id="cost" class="form-control" [(ngModel)]="item.cost" name="cost" required min="0.01" max="999.99" step="0.01" #cost="ngModel">
+      <div *ngIf="cost.invalid && (cost.dirty || cost.touched)" class="text-danger">
+        <div *ngIf="cost.errors?.['required']">Cost is required.</div>
+        <div *ngIf="cost.errors?.['min'] || cost.errors?.['max']">Cost must be between 0.01 and 999.99.</div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="!itemForm.valid">Add Item</button>
+    <a routerLink="/inventory" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+  <div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>
+</div>

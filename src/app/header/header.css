@@ -1,0 +1,14 @@
+.navbar-brand img {
+  vertical-align: middle;
+}
+.nav-link {
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .navbar-nav {
+    margin-top: 10px;
+  }
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+}

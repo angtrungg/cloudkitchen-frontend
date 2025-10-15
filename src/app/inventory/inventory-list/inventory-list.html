@@ -1,0 +1,82 @@
+<div class="container mt-4">
+  <h2>Inventory List</h2>
+  <div class="mb-3">
+    <a routerLink="/inventory/create" class="btn btn-primary">Add New Item</a>
+  </div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+  <div class="mb-3">
+    <label for="filterName" class="form-label">Filter by Name</label>
+    <input type="text" id="filterName" class="form-control" [(ngModel)]="filterName" (ngModelChange)="applyFilter()">
+  </div>
+  <div class="mb-3">
+    <label for="filterCategory" class="form-label">Filter by Category</label> 
+    <select id="filterCategory" class="form-control" [(ngModel)]="filterCategory" (ngModelChange)="applyFilter()">
+      <option value="">All Categories</option>
+      <option value="Vegetables">Vegetables</option>
+      <option value="Fruits">Fruits</option>
+      <option value="Meat">Meat</option>
+      <option value="Dairy">Dairy</option>
+      <option value="Grains">Grains</option>
+      <option value="Spices">Spices</option>
+      <option value="Beverages">Beverages</option>
+      <option value="Frozen">Frozen</option>
+      <option value="Canned">Canned</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="sortBy" class="form-label">Sort By</label>
+    <select id="sortBy" class="form-control" [(ngModel)]="sortBy" (ngModelChange)="applySort()">
+      <option value="name">Name</option>
+      <option value="quantity">Quantity</option>
+      <option value="expirationDate">Expiration Date</option>
+    </select>
+  </div>
+  <div *ngIf="filteredItems.length === 0" class="alert alert-info">
+    No inventory items found.
+  </div>
+  <table class="table table-striped" *ngIf="filteredItems.length > 0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+        <th>Category</th>
+        <th>Purchase Date</th>
+        <th>Expiration Date</th>
+        <th>Location</th>
+        <th>Cost</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of filteredItems">
+        <td>{{ item.ingredientName }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.unit }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.purchaseDate | date:'shortDate' }}</td>
+        <td>{{ item.expirationDate | date:'shortDate' }}</td>
+        <td>{{ item.location }}</td>
+        <td>{{ item.cost | currency }}</td>
+        <td>
+          <span *ngIf="isExpired(item.expirationDate)" class="badge bg-danger">Expired</span>
+          <span *ngIf="!isExpired(item.expirationDate) && isLowStock(item.quantity)" class="badge bg-warning">Low Stock</span>
+        </td>
+        <td>
+          <a [routerLink]="['/inventory/edit', item.inventoryId]" class="btn btn-sm btn-primary">Edit</a>
+          <button (click)="openDeleteModal(item)" class="btn btn-sm btn-danger">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Total Value:</strong> {{ totalValue | currency }}</p>
+  <app-confirmation-modal
+    *ngIf="showDeleteModal"
+    title="Confirm Delete"
+    message="Are you sure you want to delete {{ selectedItem?.ingredientName }}?"
+    (confirm)="deleteItem()"
+    (cancel)="showDeleteModal = false">
+  </app-confirmation-modal>
+</div>

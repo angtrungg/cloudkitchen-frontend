@@ -1,0 +1,97 @@
+<div class="container mt-4">
+  <h2>Create Recipe</h2>
+  <form (ngSubmit)="onSubmit()" #recipeForm="ngForm">
+    <div class="mb-3">
+      <label for="name" class="form-label">Recipe Title</label>
+      <input type="text" id="name" class="form-control" [(ngModel)]="recipe.name" name="name" required minlength="3" maxlength="100" #name="ngModel">
+      <div *ngIf="name.invalid && (name.dirty || name.touched)" class="text-danger">
+        <div *ngIf="name.errors?.['required']">Title is required.</div>
+        <div *ngIf="name.errors?.['minlength']">Title must be at least 3 characters.</div>
+        <div *ngIf="name.errors?.['maxlength']">Title must be at most 100 characters.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="ingredients" class="form-label">Ingredients (comma-separated, e.g., "500g white pasta, 200g bacon")</label>
+      <textarea id="ingredients" class="form-control" [(ngModel)]="recipe.ingredients" name="ingredients" required #ingredients="ngModel"></textarea>
+      <div *ngIf="ingredients.invalid && (ingredients.dirty || ingredients.touched)" class="text-danger">
+        <div *ngIf="ingredients.errors?.['required']">Ingredients are required (1-20 items, comma-separated).</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="instructions" class="form-label">Instructions (line-separated, one step per line)</label>
+      <textarea id="instructions" class="form-control" [(ngModel)]="recipe.instructions" name="instructions" required #instructions="ngModel"></textarea>
+      <div *ngIf="instructions.invalid && (instructions.dirty || instructions.touched)" class="text-danger">
+        <div *ngIf="instructions.errors?.['required']">Instructions are required (1-15 steps, each at least 10 characters).</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="mealType" class="form-label">Meal Type</label>
+      <select id="mealType" class="form-control" [(ngModel)]="recipe.mealType" name="mealType" required #mealType="ngModel">
+        <option value="">Select Meal Type</option>
+        <option value="Breakfast">Breakfast</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Dinner">Dinner</option>
+        <option value="Snack">Snack</option>
+      </select>
+      <div *ngIf="mealType.invalid && (mealType.dirty || mealType.touched)" class="text-danger">
+        <div *ngIf="mealType.errors?.['required']">Meal Type is required (Breakfast, Lunch, Dinner, or Snack).</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="cuisineType" class="form-label">Cuisine Type</label>
+      <select id="cuisineType" class="form-control" [(ngModel)]="recipe.cuisineType" name="cuisineType" required #cuisineType="ngModel">
+        <option value="">Select Cuisine Type</option>
+        <option value="Italian">Italian</option>
+        <option value="Asian">Asian</option>
+        <option value="Mexican">Mexican</option>
+        <option value="American">American</option>
+        <option value="French">French</option>
+        <option value="Indian">Indian</option>
+        <option value="Mediterranean">Mediterranean</option>
+        <option value="Other">Other</option>
+      </select>
+      <div *ngIf="cuisineType.invalid && (cuisineType.dirty || cuisineType.touched)" class="text-danger">
+        <div *ngIf="cuisineType.errors?.['required']">Cuisine Type is required.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="prepTime" class="form-label">Preparation Time (minutes)</label>
+      <input type="number" id="prepTime" class="form-control" [(ngModel)]="recipe.prepTime" name="prepTime" required min="1" max="600" #prepTime="ngModel">
+      <div *ngIf="prepTime.invalid && (prepTime.dirty || prepTime.touched)" class="text-danger">
+        <div *ngIf="prepTime.errors?.['required']">Preparation Time is required.</div>
+        <div *ngIf="prepTime.errors?.['min'] || prepTime.errors?.['max']">Preparation Time must be 1-600 minutes.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="cookTime" class="form-label">Cooking Time (minutes)</label>
+      <input type="number" id="cookTime" class="form-control" [(ngModel)]="recipe.cookTime" name="cookTime" required min="1" max="600" #cookTime="ngModel">
+      <div *ngIf="cookTime.invalid && (cookTime.dirty || cookTime.touched)" class="text-danger">
+        <div *ngIf="cookTime.errors?.['required']">Cooking Time is required.</div>
+        <div *ngIf="cookTime.errors?.['min'] || cookTime.errors?.['max']">Cooking Time must be 1-600 minutes.</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="difficulty" class="form-label">Difficulty</label>
+      <select id="difficulty" class="form-control" [(ngModel)]="recipe.difficulty" name="difficulty" required #difficulty="ngModel">
+        <option value="">Select Difficulty</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+      </select>
+      <div *ngIf="difficulty.invalid && (difficulty.dirty || difficulty.touched)" class="text-danger">
+        <div *ngIf="difficulty.errors?.['required']">Difficulty is required (Easy, Medium, or Hard).</div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="servings" class="form-label">Servings</label>
+      <input type="number" id="servings" class="form-control" [(ngModel)]="recipe.servings" name="servings" required min="1" max="20" #servings="ngModel">
+      <div *ngIf="servings.invalid && (servings.dirty || servings.touched)" class="text-danger">
+        <div *ngIf="servings.errors?.['required']">Servings are required.</div>
+        <div *ngIf="servings.errors?.['min'] || servings.errors?.['max']">Servings must be 1-20.</div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="!recipeForm.valid">Create Recipe</button>
+    <a routerLink="/recipes" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+  <div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>
+</div>

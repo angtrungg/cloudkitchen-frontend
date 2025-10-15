@@ -1,0 +1,53 @@
+<div class="container mt-4">
+  <div class="row mb-4">
+    <div class="col-12 text-center">
+      <img src="/assets/images/logo.png" alt="CloudKitchen Logo" class="img-fluid logo mb-3" style="max-height: 100px;">
+      <h2>CloudKitchen Dashboard</h2>
+      <p>Student: Ta Le Anh Trung (ID: 34897828)</p>
+    </div>
+  </div>
+  <div *ngIf="userData" class="row mb-4">
+    <div class="col-12">      
+      <div class="alert alert-info">
+        Welcome, {{ userData.fullname }}! You are logged in as {{ userData.role }}.
+      </div>
+    </div>
+  </div>
+  <div *ngIf="stats" class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Total Recipes</h5>
+          <p class="card-text">{{ stats.totalRecipes }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Inventory Items</h5>
+          <p class="card-text">{{ stats.totalInventoryItems }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Total Users</h5>
+          <p class="card-text">{{ stats.totalUsers }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <h4>Quick Actions</h4>
+      <button class="btn btn-primary me-2" routerLink="/recipes">Manage Recipes</button>
+      <button class="btn btn-primary me-2" routerLink="/inventory">Manage Inventory</button>
+      <button class="btn btn-primary" (click)="logout()">Logout</button>
+    </div>
+  </div>
+  <div *ngIf="error" class="alert alert-danger mt-3">
+    {{ error }}
+  </div>
+</div>
